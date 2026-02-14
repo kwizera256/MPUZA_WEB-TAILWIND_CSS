@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'mpuza-red': '#e34133',
+                        'mpuza-blue': '#3498db',
+                        'mpuza-bg': '#e6f2f8',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/css">
+        /* Custom scrollbar for the right job details card */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #f1f1f1; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #ccc; border-radius: 10px; }
+        
+        /* Custom bullet style for lists */
+        .job-list li::before {
+            content: "◉";
+            color: #333;
+            display: inline-block; 
+            width: 1.5em;
+            margin-left: 5px;
+        }
+    </style>
+</head>
+<body class="bg-mpuza-bg m-0 p-0 font-sans text-gray-800">
+
+<nav class="bg-mpuza-red h-[70px] flex items-center px-5 text-white justify-between sticky top-0 z-50">
+    <div class="text-2xl font-bold mr-[30px]">Mpuza</div>
+
+    <div class="flex gap-[25px]">
+        <div class="flex flex-col items-center text-[12px] cursor-pointer opacity-90 hover:opacity-100">
+            <div class="relative text-[20px] mb-1">
+                <i class="fas fa-users"></i>
+                <span class="absolute -top-2 -right-3 bg-mpuza-blue text-white text-[10px] font-bold px-1 py-[2px] rounded-md  ">10+</span>
+            </div>
+            <span>My Network</span>
+        </div>
+        <div class="flex flex-col items-center text-[12px] cursor-pointer opacity-90 hover:opacity-100">
+            <div class="relative text-[20px] mb-1">
+                <i class="fas fa-book"></i>
+                <span class="absolute -top-2 -right-3 bg-mpuza-blue text-white text-[10px] font-bold px-1 py-[2px] rounded-md  ">2</span>
+            </div>
+            <span>Courses</span>
+        </div>
+        <div class="flex flex-col items-center text-[12px] cursor-pointer opacity-90 hover:opacity-100">
+            <div class="relative text-[20px] mb-1">
+                <i class="fas fa-bell"></i>
+                <span class="absolute -top-2 -right-3 bg-mpuza-blue text-white text-[10px] font-bold px-1 py-[2px] rounded-md ">7</span>
+            </div>
+            <span>Notifications</span>
+        </div>
+        <div class="flex flex-col items-center text-[12px] cursor-pointer opacity-90 hover:opacity-100">
+            <div class="relative text-[20px] mb-1">
+                <i class="fa-brands fa-black-tie"></i>
+                <span class="absolute -top-2 -right-3 bg-mpuza-blue text-white text-[10px] font-bold px-1 py-[2px] rounded-md  ">9</span>
+            </div>
+            <span>Job Alerts</span>
+        </div>
+    </div>
+
+    <div class="relative flex-grow max-w-[400px] mx-5">
+        <i class="fas fa-search absolute left-[10px] top-1/2 -translate-y-1/2 text-mpuza-blue"></i>
+        <input type="text" class="w-full h-[35px] rounded-lg border-none pl-[35px] focus:outline-none text-black">
+    </div>
+
+    <div class="flex items-center gap-5">
+        <div class="relative">
+    <input type="checkbox" id="profile-toggle" class="hidden peer">
+
+    <label for="profile-toggle" class="flex flex-col items-center text-[12px] cursor-pointer select-none">
+        <img src="/images/CYBER PHOTO.jfif" alt="Profile" class="rounded-full border border-white h-[45px] w-[45px] object-cover">
+        <span class="flex items-center gap-1">Me <i class="fas fa-caret-down"></i></span>
+    </label>
+
+    <div class="hidden peer-checked:block absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-[100]">
+        <div class="px-4 py-2 border-b border-gray-100">
+            <p class="text-sm font-bold text-black">Kalisa Felix</p>
+            <p class="text-[11px] text-gray-500 truncate">KALISA</p>
+        </div>
+        
+       
+        
+        <hr class="border-gray-100 my-1">
+        
+    </div>
+</div>
+        <button class="bg-white text-mpuza-red px-4 py-2 rounded-full font-bold text-[13px] hover:bg-gray-100">Become Refresher</button>
+        <div class="relative">
+    <input type="checkbox" id="toggle-switch" class="hidden peer">
+
+    <label for="toggle-switch" class="flex flex-col items-center text-[12px] cursor-pointer select-none">
+        <i class="fa-solid fa-bars text-[28px]"></i>
+        <span class="flex items-center gap-1">Switch to <i class="fas fa-caret-down"></i></span>
+    </label>
+
+    <div class="hidden peer-checked:block absolute right-0 mt-2 w-64 bg-white rounded-xl shadow-2xl border border-gray-200 py-3 z-[100]">
+        <div class="px-4 py-2 mb-1 border-b border-gray-100">
+            <h3 class="text-[11px] font-bold text-gray-400 uppercase tracking-wider">Switch Account</h3>
+        </div>
+
+        <a href="#" class="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors">
+            <div class="relative">
+                
+            </div>
+            <div class="flex-grow">
+                
+               
+        </a>
+
+        
+            <div class="relative">
+                
+               
+            </div>
+            <div class="flex-grow">
+                
+            </div>
+            
+        </a>
+
+        
+            
+           
+        </a>
+
+        <hr class="my-2 border-gray-100">
+
+        <a href="#" class="flex items-center gap-3 px-4 py-2 text-mpuza-blue hover:bg-blue-50 transition-colors">
+            <div class="w-10 h-10 flex items-center justify-center rounded-full bg-blue-100">
+               
+            </div>
+            <span class="text-sm font-bold">Add another account</span>
+        </a>
+    </div>
+</div>
+    </div>
+</nav>
+
+<div class="max-w-[1400px] mx-auto flex flex-row items-start gap-[40px] p-4">
+    
+    <aside class="w-[280px] shrink-0 mt-[10px] ">
+        <div class="bg-mpuza-bg rounded-lg overflow-hidden   min-h-[990px]">
+            <div class="relative h-[80px] text-center">
+                <div class="h-[60px] bg-cover bg-center bg-[url('/images/cover.jpg')] bg-mpuza-blue relative">
+                    <span class="absolute top-1 right-1 text-white text-[10px] font-bold"><i class="fas fa-camera"></i> Like what you see?</span>
+                </div>
+                <img src="/images/CYBER PHOTO.jfif" alt="Avatar" class="w-[70px] h-[70px] rounded-full border-[3px] border-white absolute -bottom-[35px] left-1/2 -translate-x-1/2 object-cover">
+            </div>
+
+            <div class="mt-10 text-center p-2">
+                <h2 class="text-xl font-bold">kalisa Felix</h2>
+                <i class="far fa-comment-alt text-mpuza-blue text-lg"></i>
+                <p class="text-[13px] text-gray-600 my-1">Briefly describe who you are</p>
+                <a href="#" class="text-mpuza-blue text-[12px] font-bold">Add Headline</a>
+            </div>
+
+            <hr class="border-0 border-t border-[#d1e3ed] my-2">
+
+            <div class="flex flex-col">
+                <div class="flex justify-between items-center px-4 py-2 text-[13px] hover:bg-white/40 cursor-pointer">
+                    <span><i class="fas fa-eye text-mpuza-blue mr-2 w-5"></i> My profile viewer</span>
+                    <span class="text-mpuza-blue font-bold">68</span>
+                </div>
+                <div class="flex justify-between items-center px-4 py-2 text-[13px] hover:bg-white/40 cursor-pointer">
+                    <span><i class="fas fa-briefcase text-mpuza-blue mr-2 w-5"></i> Job application</span>
+                    <span class="text-mpuza-blue font-bold">13</span>
+                </div>
+                <div class="flex justify-between items-center px-4 py-2 text-[13px] hover:bg-white/40 cursor-pointer">
+                    <span><i class="fas fa-comments text-mpuza-blue mr-2 w-5"></i> Recruiter interviewed</span>
+                    <span class="text-mpuza-blue font-bold">10</span>
+                </div>
+                <div class="flex justify-between items-center px-4 py-2 text-[13px] hover:bg-white/40 cursor-pointer">
+                    <span><i class="fas fa-star text-mpuza-blue mr-2 w-5"></i> Saved favourite offers</span>
+                    <span class="text-mpuza-blue font-bold">21</span>
+                </div>
+            </div>
+
+            <hr class="border-0 border-t border-[#d1e3ed] my-2">
+
+            <div class="px-4 py-2 font-bold text-[14px]">Company Page info</div>
+            <div class="flex items-center px-4 py-2 text-[13px] hover:bg-white/40 cursor-pointer mb-2">
+                <i class="fas fa-store text-mpuza-blue mr-2 w-5"></i> Create company page
+            </div>
+
+            <div class="px-4">
+                <img src="/images/tele city.jpg" class="w-full rounded h-10 object-cover bg-red-500">
+                <div class="flex flex-col -mt-[15px] pl-1">
+                    <img src="/images/airtel-logo.png" class="w-[35px] bg-white p-[2px] rounded border shadow-sm">
+                    <span class="text-mpuza-blue font-bold text-xs">Airtel</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col mt-2">
+                <div class="flex justify-between items-center px-4 py-2 text-[13px]">
+                    <span><i class="fas fa-eye text-mpuza-blue mr-2 w-5"></i> Page visitors today</span>
+                    <span class="text-mpuza-blue font-bold">99</span>
+                </div>
+                <div class="flex justify-between items-center px-4 py-2 text-[13px]">
+                    <span><i class="fas fa-user-friends text-mpuza-blue mr-2 w-5"></i> Page followers today</span>
+                    <span class="text-mpuza-blue font-bold">47</span>
+                </div>
+                <div class="flex justify-between items-center px-4 py-2 text-[13px]">
+                    <span><i class="fas fa-project-diagram text-mpuza-blue mr-2 w-5"></i> Applicants show interests</span>
+                    <span class="text-mpuza-blue font-bold">11</span>
+                </div>
+            </div>
+
+            <hr class="border-0 border-t border-[#d1e3ed] my-2">
+            <div class="px-4 py-1 font-bold text-[14px]">Professional Group</div>
+            <div class="flex items-center px-4 py-2 text-[13px] hover:bg-white/40 cursor-pointer">
+                <i class="fas fa-users-cog text-mpuza-blue mr-2 w-5"></i> Create new group
+            </div>
+        </div>
+    </aside>
+
+    <main class="w-[600px] flex flex-col gap-5 mt-[10px]">
+        <div class="flex justify-between items-center p-4 bg-white border-b border-[#e1e8ed] rounded-t-lg">
+            <h1 class="text-xl font-extrabold text-black">Home</h1>
+            <i class="fa-solid fa-star-half-stroke text-mpuza-blue text-xl cursor-pointer"></i>
+        </div>
+
+       <div class="bg-white border border-[#e1e8ed] rounded-xl p-4 shadow-sm">
+    <div class="flex gap-4 items-start">
+        <img src="/images/CYBER PHOTO.jfif" class="w-[48px] h-[48px] rounded-full object-cover">
+        <div class="flex-grow">
+            <input type="text" placeholder="I have a Job, i can post to support Jobless !" class="w-full border-none outline-none text-base font-bold text-gray-400 py-2">
+            
+            <div class="relative inline-block">
+                <input type="checkbox" id="toggle-audience" class="hidden peer">
+                <label for="toggle-audience" class="flex items-center gap-1 text-mpuza-blue text-[13px] font-bold cursor-pointer select-none">
+                    <i class="fas fa-globe"></i> <span>Your Followers</span> <i class="fas fa-caret-down"></i>
+                </label>
+                
+                <div class="hidden peer-checked:block absolute left-0 mt-2 w-48 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                    <div class="px-4 py-1 text-[11px] font-bold text-gray-400 uppercase">choose person can view </div>
+                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-mpuza-bg">Anyone (Public)</a>
+                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-mpuza-bg">Followers only</a>
+                    <a href="#" class="block px-4 py-2 text-sm text-gray-700 hover:bg-mpuza-bg">Connections only</a>
+                </div>
+            </div>
+            </div>
+    </div>
+    
+    <hr class="border-0 border-t border-gray-100 my-4">
+    
+    <div class="flex justify-between items-center">
+        <div class="flex gap-4">
+            <i class="far fa-image text-xl text-mpuza-blue cursor-pointer"></i>
+            
+            <div class="relative inline-block">
+                <input type="checkbox" id="toggle-price" class="hidden peer">
+                <label for="toggle-price" class="flex items-center gap-1 text-mpuza-blue font-bold text-[13px] cursor-pointer select-none">
+                    <i class="fas fa-info-circle"></i> <span>US$ 99.99</span> <i class="fas fa-caret-down"></i>
+                </label>
+                
+                <div class="hidden peer-checked:block absolute left-0 mt-2 w-56 bg-white rounded-lg shadow-xl border border-gray-200 py-2 z-50">
+                    <div class="px-4 py-2 text-[12px] text-gray-600 bg-gray-50 mb-1 leading-tight">
+                        price value
+                    </div>
+                    <a href="#" class="flex justify-between px-4 py-2 text-sm text-gray-700 hover:bg-mpuza-bg">
+                        <span>Ordinary Post</span>
+                        <span class="font-bold text-mpuza-blue">Free</span>
+                    </a>
+                    <a href="#" class="flex justify-between px-4 py-2 text-sm text-gray-700 hover:bg-mpuza-bg">
+                        <span>VIP Post</span>
+                        <span class="font-bold text-mpuza-blue">$99.99</span>
+                    </a>
+                    <a href="#" class="flex justify-between px-4 py-2 text-sm text-gray-700 hover:bg-mpuza-bg">
+                        
+                    </a>
+                </div>
+            </div>
+            </div>
+        
+        <div class="flex items-center gap-4">
+            <button class="bg-[#89cff0] text-white px-8 py-2 rounded-full font-bold">Post</button>
+            <span class="text-mpuza-blue font-bold text-[13px]">16,000 Jobless</span>
+        </div>
+    </div>
+</div>
+
+        <div class="flex gap-4 items-center relative">
+            <div class="bg-white border border-gray-200 rounded-xl w-[185px] p-4 text-center shadow-sm flex flex-col justify-between h-[260px]">
+                <div>
+                    <img src="/images/airtel-logo.png" class="h-10 mx-auto mb-3 object-contain">
+                    <h3 class="text-sm font-bold flex items-center justify-center gap-1">Airtel Rwanda <i class="fas fa-check-circle text-mpuza-blue text-[10px]"></i></h3>
+                    <p class="text-[12px] leading-tight mt-1"><strong>Network</strong> & <strong>System Admin</strong></p>
+                    <p class="text-[15px] text-gray-500 mt-2">Bachelor Degree in Software Engineering</p>
+                </div>
+                <button class="bg-mpuza-blue text-white rounded-lg py-2 text-[17px] font-bold w-full">Urgent Hiring !</button>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl w-[185px] p-4 text-center shadow-sm flex flex-col justify-between h-[260px]">
+                <div>
+                    <img src="/images/155.jfif" class="h-10 mx-auto mb-3 object-contain grayscale">
+                    <h3 class="text-sm font-bold flex items-center justify-center gap-1">1:55 AM <i class="fas fa-check-circle text-mpuza-blue text-[10px]"></i></h3>
+                    <p class="text-[12px] leading-tight mt-1"><strong>Sound  Engineer</strong></p>
+                    <p class="text-[15px] text-gray-500 mt-2">Masters degree in Music mastering and mixing</p>
+                </div>
+                <button class="bg-mpuza-blue text-white rounded-lg py-2 text-[17px] font-bold w-full">Urgent Hiring !</button>
+            </div>
+            <div class="bg-white border border-gray-200 rounded-xl w-[185px] p-4 text-center shadow-sm flex flex-col justify-between h-[260px]">
+                <div>
+                    <img src="/images/acra.jfif" class="h-10 mx-auto mb-3 object-contain">
+                    <h3 class="text-sm font-bold flex items-center justify-center gap-1">Audi, Inc. <i class="fas fa-check-circle text-mpuza-blue text-[10px]"></i></h3>
+                    <p class="text-[12px] leading-tight mt-1"><strong>Technician</strong></p>
+                    <p class="text-[15px] text-gray-500 mt-2">Bachelor Degree in Automotive services</p>
+                </div>
+                <button class="bg-mpuza-blue text-white rounded-lg py-2 text-[17px] font-bold w-full">Urgent Hiring !</button>
+            </div>
+            <div class="absolute -right-2 bg-white w-8 h-8 rounded-full flex items-center justify-center shadow-md text-mpuza-blue cursor-pointer z-10 border border-gray-100">
+                <i class="fas fa-chevron-right text-sm"></i>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-200">
+            <div class="flex justify-end text-mpuza-blue text-xs font-bold cursor-pointer">
+                <i class="fa-solid fa-user-plus mr-1"></i> Follow
+            </div>
+            <div class="flex justify-between items-center mt-2">
+                <div class="flex flex-col gap-2">
+                    <div class="w-32 h-6 bg-mpuza-blue rounded opacity-80"></div>
+                    <div class="text-[13px]"><i class="fa-regular fa-circle-dot mr-2"></i> 3 Vacant Positions</div>
+                    <div class="text-[13px]"><i class="fa-regular fa-circle-dot mr-2"></i> 1 Year of Experience</div>
+                </div>
+                <div class="flex gap-2">
+                    <div class="bg-white p-3 rounded-xl w-15 text-center">
+                        <span class="block text-red-500 font-bold text-lg">04</span><span class="text-[10px] uppercase">Days</span>
+                    </div>
+                    <div class="bg-white p-3 rounded-xl w-16 text-center">
+                        <span class="block text-red-500 font-bold text-lg">08</span><span class="text-[10px] uppercase">Hrs</span>
+                    </div>
+                    <div class="bg-white-100 p-3 rounded-xl w-16 text-center">
+                        <span class="block text-red-500 font-bold text-lg">44</span><span class="text-[10px] uppercase">Min</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-gray-100">
+            <div class="flex justify-around text-gray-600 text-[13px]">
+                <div class="cursor-pointer"><i class="fa-solid fa-heart text-red-500"></i></div>
+                <div class="cursor-pointer font-medium"><i class="fa-regular fa-comment mr-1"></i> Comment</div>
+                <div class="cursor-pointer font-medium"><i class="fa-solid fa-share-nodes mr-1"></i> Share</div>
+                <div class="cursor-pointer font-medium"><i class="fa-regular fa-star mr-1"></i> Favourite</div>
+            </div>
+        </div>
+
+        <div class="bg-white rounded-xl shadow-sm p-5 border border-gray-200">
+            <div class="flex justify-between items-center">
+                <div class="flex items-center gap-3">
+                    <img src="/images/cisco.png" class="w-10 h-10 object-contain">
+                    <div>
+                        <h2 class="font-bold text-base">Cisco <i class="fa-solid fa-certificate text-mpuza-blue text-xs"></i></h2>
+                    </div>
+                </div>
+                <div class="text-mpuza-blue text-xs font-bold cursor-pointer"><i class="fa-solid fa-user-plus mr-1"></i> Follow</div>
+            </div>
+            <div class="flex justify-between items-center mt-4">
+                <ul class="text-[13px] space-y-2">
+                    <li><i class="fa-regular fa-circle-dot mr-2"></i> 3 Vacant Positions</li>
+                    <li><i class="fa-regular fa-circle-dot mr-2"></i> 1 Year of Experience</li>
+                    <li><i class="fa-regular fa-circle-dot mr-2"></i> Bachelor Degree in Software <strong>Engineering</strong></li>
+                </ul>
+                <div class="flex gap-2">
+                    <div class="text-center bg-white p-2    w-14">
+                        <span class="block text-red-500 font-bold text-base">04</span><span class="text-[9px]">Days</span>
+                    </div>
+                    <div class="text-center bg-white p-2    w-14">
+                        <span class="block text-red-500 font-bold text-base">08</span><span class="text-[9px]">Hours</span>
+                    </div>
+                    <div class="text-center bg-white p-2   w-14">
+                        <span class="block text-red-500 font-bold text-base">44</span><span class="text-[9px]">Min</span>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4 border-gray-100">
+            <div class="flex justify-around text-gray-600 text-[13px]">
+                <div class="cursor-pointer"><i class="fa-solid fa-heart text-red-500 mr-1"></i> Like</div>
+                <div class="cursor-pointer font-medium"><i class="fa-regular fa-comment mr-1"></i> Comment</div>
+                <div class="cursor-pointer font-medium"><i class="fa-solid fa-share-nodes mr-1"></i> Share</div>
+                <div class="cursor-pointer font-medium"><i class="fa-regular fa-star mr-1"></i> Favourite</div>
+            </div>
+        </div>
+    </main>
+
+    <aside class="flex-grow mt-[10px] space-y-4">
+       <div class="flex items-stretch gap-4">
+
+    <div class="bg-white rounded-lg p-5 border border-gray-200 shadow-sm text-center flex flex-col justify-center w-1/2">
+        <div class="relative inline-block">
+            <img src="/images/womannnn.jfif" class="w-32 h-32 rounded-full border-[4px] border-mpuza-bg object-cover mx-auto">
+        </div>
+        <p class="text-pink-400 italic mt-3 text-sm">We appreciate your Generosity!</p>
+    </div>
+
+    <div class="flex flex-col gap-4 w-1/2">
+        
+        <div class="bg-[#5bc0de] text-white p-4 rounded-lg shadow-sm text-center h-full flex flex-col justify-center">
+            <h3 class="text-sm font-bold">★ Favourited Jobs</h3>
+            <p class="bg-white/90 text-black text-[10px] mt-2 p-2 rounded leading-tight">
+                Click on interested Job <strong>Favourite icon</strong><br> To save it here to enable quick access!
+            </p>
+        </div>
+
+        <div class="bg-white border border-gray-200 rounded-lg p-4 text-center font-bold text-xs shadow-sm flex flex-col justify-center items-center h-full">
+            <img src="/images/dream.jfif" class="mx-auto mb-2 w-16">
+            <p>Let us revive your dream</p>
+        </div>
+
+    </div>
+</div>
+
+        <div class="bg-white rounded-lg border border-gray-200 shadow-md p-5 min-h-[750px] overflow-y-auto custom-scroll">
+            <div class="flex justify-between items-start mb-4">
+                <div class="flex gap-3">
+                    <img src="/images/airtel-logo.png" class="w-10 h-10 object-contain">
+                    <div>
+                        <h2 class="text-base font-extrabold leading-none">Airtel Rwanda</h2>
+                        <p class="text-xs font-bold text-gray-700 mt-1">Network & System Admin [Full-Time]</p>
+                        <p class="text-[17px] text-gray-600">Telecommunication</p>
+                    </div>
+                </div>
+                <div class="flex gap-2">
+                    <div class="bg-pink-100 text-pink-500 p-2 rounded cursor-pointer text-xs">★</div>
+                    <div class="text-center text-[9px] leading-tight">
+                        <span class="text-red-500 font-bold text-base block">04</span>Days
+                    </div>
+                    <div class="text-center text-[9px] leading-tight">
+                        <span class="text-red-500 font-bold text-base block">08</span>Hrs
+                    </div>
+                </div>
+            </div>
+            
+            <hr class="mb-4">
+            
+            <div class="space-y-4 text-sm text-gray-700">
+                <section>
+                    <h3 class="font-bold text-black mb-1">Job Description</h3>
+                    <p class="text-xs leading-relaxed">This job will be based in Lorem ipsum dolor sit amet, consectetur adipiscing elit.</p>
+                </section>
+                
+                <section>
+                    <h4 class="font-bold text-black mb-1">Number of Positions</h4>
+                    <ul class="job-list text-xs"><li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li></ul>
+                </section>
+
+                <section>
+                    <h4 class="font-bold text-black mb-1">Direct Supervisor</h4>
+                    <ul class="job-list text-xs"><li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li></ul>
+                </section>
+
+                <section>
+                    <h4 class="font-bold text-black mb-1">Duties and Responsibilities</h4>
+                    <ul class="job-list text-xs space-y-1">
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h4 class="font-bold text-black mb-1">Qualifications</h4>
+                    <ul class="job-list text-xs space-y-1">
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                        <li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li>
+                    </ul>
+                </section>
+
+                <section>
+                    <h4 class="font-bold text-black mb-1">Experience</h4>
+                    <ul class="job-list text-xs"><li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li></ul>
+                </section>
+                <section>
+                    <h4 class="font-bold text-black mb-1">Certificate</h4>
+                    <ul class="job-list text-xs"><li>Lorem ipsum dolor sit amet, consectetur adipiscing elit.</li></ul>
+                </section>
+            </div>
+        </div>
+    </aside>
+</div>
+
+</body>
+</html>
